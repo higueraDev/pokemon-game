@@ -22,13 +22,13 @@ jobs:
         with:
           node-version: 22
           cache: yarn
-      - run: yarn install --frozen-lockfile --ignore-engines
+      - run: yarn install --frozen-lockfile
+      - name: Run unit tests
+        run: yarn test:unit
       - name: Build game
         run: yarn build
-        env:
-          NODE_OPTIONS: --openssl-legacy-provider
       - name: Check built entry point
-        run: test -s dist/index.html && test -d dist/js
+        run: test -s dist/index.html && test -d dist/assets
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

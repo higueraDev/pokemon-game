@@ -16,15 +16,15 @@ describe("pokemonOptions component", () => {
 	test("should match snapshot", () => {
 		// expect(wrapper.html()).toMatchSnapshot();
 		expect(wrapper.html()).toMatchInlineSnapshot(`
-      <div class="options-container">
-        <ul>
-          <li>bulbasaur</li>
-          <li>ivysaur</li>
-          <li>venusaur</li>
-          <li>charmander</li>
-        </ul>
-      </div>
-    `);
+			"<div data-v-39189cb9="" class="options-container">
+			  <ul data-v-39189cb9="">
+			    <li data-v-39189cb9="">bulbasaur</li>
+			    <li data-v-39189cb9="">ivysaur</li>
+			    <li data-v-39189cb9="">venusaur</li>
+			    <li data-v-39189cb9="">charmander</li>
+			  </ul>
+			</div>"
+		`);
 	});
 
 	test("should show 4 options correctly", () => {
