@@ -1,4 +1,4 @@
-#Take a look here: https://master--wichpokemon.netlify.app
+Play it here: https://higueradev.github.io/pokemon-game/
 
 # 04-pokemon-game
 
