@@ -1,6 +1,9 @@
 import PokemonPage from "@/pages/PokemonPage";
 import { mount, shallowMount } from "@vue/test-utils";
 import { pokemons } from "../mocks/pokemons.mock";
+import getPokemonOptions from "@/helpers/getPokemonOptions";
+
+vi.mock("@/helpers/getPokemonOptions", () => ({ default: vi.fn(async () => []) }));
 
 describe("PokemonPage Page", () => {
 	let wrapper;
@@ -12,7 +15,7 @@ describe("PokemonPage Page", () => {
 		expect(wrapper.html()).toMatchSnapshot();
 	});
 	test("should call mixPokemonArray", () => {
-		const mixPokemonArraySpy = jest.spyOn(
+		const mixPokemonArraySpy = vi.spyOn(
 			PokemonPage.methods,
 			"mixPokemonArr"
 		);
@@ -36,7 +39,7 @@ describe("PokemonPage Page", () => {
 	});
 
 	test("should show components pokemonPicture and pokemonOptions", async () => {
-		const wrapper = await mount(PokemonPage, {
+		const wrapper = shallowMount(PokemonPage, {
 			data() {
 				return {
 					pokemonArr: pokemons,

@@ -1,9 +1,24 @@
+import pokemonApi from "@/api/pokemonApi";
 import getPokemonsOptions, {
 	getPokemons,
 	getPokemonsNames,
 } from "@/helpers/getPokemonOptions";
 
+const names = ["bulbasaur", "ivysaur", "venusaur", "charmander"];
+
 describe("getPokemonOptions helpers", () => {
+	beforeEach(() => {
+		// Avoid real network calls: resolve /{id} with a fake PokeAPI payload
+		vi.spyOn(pokemonApi, "get").mockImplementation(async (url) => {
+			const id = Number(url.replace("/", ""));
+			return { data: { id, name: names[id - 1] ?? `pokemon-${id}` } };
+		});
+	});
+
+	afterEach(() => {
+		vi.restoreAllMocks();
+	});
+
 	test("should return an array of numbers", () => {
 		const pokemons = getPokemons();
 		expect(pokemons.length).toBe(650);

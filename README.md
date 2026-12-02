@@ -1,4 +1,4 @@
-#Take a look here: https://master--wichpokemon.netlify.app
+Play it here: https://higueradev.github.io/pokemon-game/
 
 # 04-pokemon-game
 
@@ -23,4 +23,4 @@ yarn test:unit
 ```
 
 ### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+See [Vite Configuration Reference](https://vite.dev/config/).
