@@ -1,19 +1,45 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`PokemonPage Page > should match snapshot 1`] = `"<h1>Espere por favor...</h1>"`;
+exports[`PokemonPage Page > should match snapshot 1`] = `
+"<section data-v-2108564c="" class="card">
+  <header data-v-2108564c="" class="topbar">
+    <div data-v-2108564c="" class="chip" title="Puntos"><span data-v-2108564c="" aria-hidden="true">⭐</span><strong data-v-2108564c="" class="bump">0</strong></div>
+    <div data-v-2108564c="" class="chip" title="Racha"><span data-v-2108564c="" aria-hidden="true">🔥</span><strong data-v-2108564c="" class="bump">0</strong></div>
+    <div data-v-2108564c="" class="chip" title="Mejor racha"><span data-v-2108564c="" aria-hidden="true">🏆</span><strong data-v-2108564c="">0</strong></div>
+  </header>
+  <div data-v-2108564c="" class="loading">
+    <div data-v-2108564c="" class="dots" aria-hidden="true"><span data-v-2108564c=""></span><span data-v-2108564c=""></span><span data-v-2108564c=""></span></div>
+    <h1 data-v-2108564c="">Buscando un Pokémon...</h1>
+  </div>
+</section>"
+`;
 
 exports[`PokemonPage Page > should match snapshot when data loads 1`] = `
-"<div>
-  <h1>¿Quien es este pokemón?</h1>
-  <div data-v-c76ad58e="" class="pokemon-container" data-testid="pokemonPicture"><img data-v-c76ad58e="" class="hidden-pokemon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/1.svg" alt="pokemón"></div>
-  <div data-v-39189cb9="" class="options-container" data-testid="pokemonOptions">
-    <ul data-v-39189cb9="">
-      <li data-v-39189cb9="">bulbasaur</li>
-      <li data-v-39189cb9="">ivysaur</li>
-      <li data-v-39189cb9="">venusaur</li>
-      <li data-v-39189cb9="">charmander</li>
-    </ul>
+"<section data-v-2108564c="" class="card">
+  <header data-v-2108564c="" class="topbar">
+    <div data-v-2108564c="" class="chip" title="Puntos"><span data-v-2108564c="" aria-hidden="true">⭐</span><strong data-v-2108564c="" class="bump">0</strong></div>
+    <div data-v-2108564c="" class="chip" title="Racha"><span data-v-2108564c="" aria-hidden="true">🔥</span><strong data-v-2108564c="" class="bump">0</strong></div>
+    <div data-v-2108564c="" class="chip" title="Mejor racha"><span data-v-2108564c="" aria-hidden="true">🏆</span><strong data-v-2108564c="">0</strong></div>
+  </header>
+  <div data-v-2108564c="" class="round">
+    <h1 data-v-2108564c="" class="title"> ¿Quién es este <span data-v-2108564c="" class="highlight">Pokémon</span>? </h1>
+    <div data-v-c76ad58e="" data-v-2108564c="" class="pokemon-container" data-testid="pokemonPicture">
+      <div data-v-c76ad58e="" class="rays" aria-hidden="true"></div>
+      <div data-v-c76ad58e="" class="glow" aria-hidden="true"></div><img data-v-c76ad58e="" class="hidden-pokemon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/1.svg" alt="pokemón">
+    </div>
+    <div data-v-39189cb9="" data-v-2108564c="" class="options-container" data-testid="pokemonOptions">
+      <ul data-v-39189cb9="">
+        <li data-v-39189cb9="" class="" style="animation-delay: 0ms;"><button data-v-39189cb9="" type="button"><span data-v-39189cb9="" class="key">1</span><span data-v-39189cb9="" class="name">bulbasaur</span></button></li>
+        <li data-v-39189cb9="" class="" style="animation-delay: 70ms;"><button data-v-39189cb9="" type="button"><span data-v-39189cb9="" class="key">2</span><span data-v-39189cb9="" class="name">ivysaur</span></button></li>
+        <li data-v-39189cb9="" class="" style="animation-delay: 140ms;"><button data-v-39189cb9="" type="button"><span data-v-39189cb9="" class="key">3</span><span data-v-39189cb9="" class="name">venusaur</span></button></li>
+        <li data-v-39189cb9="" class="" style="animation-delay: 210ms;"><button data-v-39189cb9="" type="button"><span data-v-39189cb9="" class="key">4</span><span data-v-39189cb9="" class="name">charmander</span></button></li>
+      </ul>
+    </div>
+    <transition-stub data-v-2108564c="" name="result" appear="false" persisted="false" css="true">
+      <!--v-if-->
+    </transition-stub>
+    <p data-v-2108564c="" class="hint">Tip: usa las teclas 1–4 para responder</p>
+    <!--v-if-->
   </div>
-  <!--v-if-->
-</div>"
+</section>"
 `;
