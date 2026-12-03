@@ -18,10 +18,10 @@ describe("pokemonOptions component", () => {
 		expect(wrapper.html()).toMatchInlineSnapshot(`
 			"<div data-v-39189cb9="" class="options-container">
 			  <ul data-v-39189cb9="">
-			    <li data-v-39189cb9="">bulbasaur</li>
-			    <li data-v-39189cb9="">ivysaur</li>
-			    <li data-v-39189cb9="">venusaur</li>
-			    <li data-v-39189cb9="">charmander</li>
+			    <li data-v-39189cb9="" class="" style="animation-delay: 0ms;"><button data-v-39189cb9="" type="button"><span data-v-39189cb9="" class="key">1</span><span data-v-39189cb9="" class="name">bulbasaur</span></button></li>
+			    <li data-v-39189cb9="" class="" style="animation-delay: 70ms;"><button data-v-39189cb9="" type="button"><span data-v-39189cb9="" class="key">2</span><span data-v-39189cb9="" class="name">ivysaur</span></button></li>
+			    <li data-v-39189cb9="" class="" style="animation-delay: 140ms;"><button data-v-39189cb9="" type="button"><span data-v-39189cb9="" class="key">3</span><span data-v-39189cb9="" class="name">venusaur</span></button></li>
+			    <li data-v-39189cb9="" class="" style="animation-delay: 210ms;"><button data-v-39189cb9="" type="button"><span data-v-39189cb9="" class="key">4</span><span data-v-39189cb9="" class="name">charmander</span></button></li>
 			  </ul>
 			</div>"
 		`);
@@ -31,10 +31,19 @@ describe("pokemonOptions component", () => {
 		const listItems = wrapper.findAll("li");
 		expect(listItems.length).toBe(4);
 		const [l1, l2, l3, l4] = listItems;
-		expect(l1.text()).toBe("bulbasaur");
-		expect(l2.text()).toBe("ivysaur");
-		expect(l3.text()).toBe("venusaur");
-		expect(l4.text()).toBe("charmander");
+		expect(l1.find(".name").text()).toBe("bulbasaur");
+		expect(l2.find(".name").text()).toBe("ivysaur");
+		expect(l3.find(".name").text()).toBe("venusaur");
+		expect(l4.find(".name").text()).toBe("charmander");
+	});
+	test("should not emit 'selection' once the round is answered", async () => {
+		await wrapper.setProps({ answered: true, selectedId: 1, correctId: 2 });
+		wrapper.find("li").trigger("click");
+		expect(wrapper.emitted("selection")).toBeUndefined();
+		const [l1, l2, l3] = wrapper.findAll("li");
+		expect(l1.classes()).toContain("wrong");
+		expect(l2.classes()).toContain("correct");
+		expect(l3.classes()).toContain("dimmed");
 	});
 	test("should emit 'selection' custom-event with parameters on click event", () => {
 		const listItems = wrapper.findAll("li");
@@ -44,7 +53,6 @@ describe("pokemonOptions component", () => {
 		l3.trigger("click");
 		l4.trigger("click");
 		expect(wrapper.emitted("selection").length).toBe(4);
-		console.log(wrapper.emitted("selection"));
 		expect(wrapper.emitted("selection")).toEqual([[1], [2], [3], [4]]);
 	});
 });

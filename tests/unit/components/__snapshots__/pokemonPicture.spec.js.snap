@@ -1,3 +1,8 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`PokemonPicture component > should match snapshot 1`] = `"<div data-v-c76ad58e="" class="pokemon-container"><img data-v-c76ad58e="" class="hidden-pokemon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/1.svg" alt="pokemón"></div>"`;
+exports[`PokemonPicture component > should match snapshot 1`] = `
+"<div data-v-c76ad58e="" class="pokemon-container">
+  <div data-v-c76ad58e="" class="rays" aria-hidden="true"></div>
+  <div data-v-c76ad58e="" class="glow" aria-hidden="true"></div><img data-v-c76ad58e="" class="hidden-pokemon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/1.svg" alt="pokemón">
+</div>"
+`;
